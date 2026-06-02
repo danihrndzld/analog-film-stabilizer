@@ -100,7 +100,11 @@ def main():
         help="Reference film/perforation region Y coordinate (required for batch)",
     )
     parser.add_argument(
-        "--smooth", type=int, default=9, help="Moving-average radius (default 9)"
+        "--smooth",
+        type=int,
+        default=9,
+        help="DEPRECATED no-op: stabilization is an exact per-frame lock, not a "
+        "smoothed path. Accepted for backward compatibility; has no effect.",
     )
     parser.add_argument(
         "--quality", type=int, default=95, help="JPEG quality 1-100, 0=PNG (default 95)"

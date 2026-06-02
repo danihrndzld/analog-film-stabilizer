@@ -206,7 +206,7 @@ async function triggerPreview() {
     previewImg.src = 'file://' + result.previewPath + '?t=' + Date.now();
   }
 
-  previewStatusEl.textContent = 'Haz clic sobre borde o perforación';
+  previewStatusEl.textContent = 'Haz clic sobre una perforación';
 }
 
 // Click-to-set-anchor: map click position back to frame coordinates
