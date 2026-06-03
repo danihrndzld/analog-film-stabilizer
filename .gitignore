@@ -47,3 +47,14 @@ dist/
 electron/node_modules/
 dist/
 Perforation_Stabilizer_v*.zip
+
+# Test media / acceptance batches (large, git-excluded)
+EXPORT TEST FRAMES/
+
+# Bundled Python binaries (built by PyInstaller / CI)
+dist-py/
+
+# Agent / tooling state
+.omc/
+.context/
+**/.omc/

@@ -10,7 +10,11 @@
   padding: 0;
 }
 
-:root {
+/* Theme contract: --bg shadows the BrowserWindow backgroundColor in
+   electron/main.js. Keep both in sync when tweaking the base surface. */
+
+:root,
+:root[data-theme="dark"] {
   /* Surfaces — warm-tinted near-black, not cold gray */
   --bg:           oklch(10%  0.010 65);
   --surface:      oklch(14%  0.012 65);
@@ -44,8 +48,52 @@
   --btn-text-on-amber: oklch(12%  0.005 65);
   --btn-text-on-red:   oklch(94%  0.005 65);
 
+  /* Anchor dot ring + crosshair — flips per theme */
+  --anchor-ring:  oklch(98%  0.005 65);
+  --anchor-cross: oklch(98%  0.005 65 / 0.7);
+
+  /* Update-banner amber overlay tints */
+  --amber-tint-soft:   oklch(74%  0.14 68 / 0.12);
+  --amber-tint-strong: oklch(74%  0.14 68 / 0.24);
+  --amber-edge:        oklch(74%  0.14 68 / 0.30);
+  --amber-edge-strong: oklch(74%  0.14 68 / 0.45);
+
   /* Easing */
   --ease-out: cubic-bezier(0.25, 1, 0.5, 1);   /* ease-out-quart equivalent */
+}
+
+/* Light mode — warm paper, not cold gray. Preserves the celuloide identity. */
+:root[data-theme="light"] {
+  --bg:           oklch(97%  0.008 78);
+  --surface:      oklch(94%  0.010 78);
+  --surface-2:    oklch(90%  0.012 78);
+  --border:       oklch(82%  0.012 72);
+  --border-focus: oklch(62%  0.014 68);
+
+  --text:         oklch(22%  0.012 65);
+  --text-muted:   oklch(40%  0.015 68);
+  --text-faint:   oklch(56%  0.012 68);
+
+  /* Slightly darker amber: keeps button-text-on-amber AA contrast on warm paper */
+  --amber:        oklch(62%  0.15  62);
+  --amber-lo:     oklch(62%  0.15  62 / 0.13);
+  --amber-mid:    oklch(62%  0.15  62 / 0.26);
+
+  --green:        oklch(48%  0.16 145);
+  --green-lo:     oklch(48%  0.16 145 / 0.12);
+  --red:          oklch(52%  0.18  25);
+  --red-lo:       oklch(52%  0.18  25 / 0.10);
+
+  --btn-text-on-amber: oklch(15%  0.005 65);
+  --btn-text-on-red:   oklch(96%  0.005 65);
+
+  --anchor-ring:  oklch(20%  0.010 65);
+  --anchor-cross: oklch(20%  0.010 65 / 0.7);
+
+  --amber-tint-soft:   oklch(62%  0.15 62 / 0.14);
+  --amber-tint-strong: oklch(62%  0.15 62 / 0.28);
+  --amber-edge:        oklch(62%  0.15 62 / 0.34);
+  --amber-edge-strong: oklch(62%  0.15 62 / 0.48);
 }
 
 /* ── Base ─────────────────────────────────────────────────────────────────── */
